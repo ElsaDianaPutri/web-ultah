@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Sayangku! 🎉💕</title>
+    <style>
+        /* [SAMA PERSIS seperti sebelumnya - copy semua CSS dari kode lama] */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
+            height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+        .container {
+            text-align: center; background: rgba(255,255,255,0.95);
+            padding: 3rem 2rem; border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px; backdrop-filter: blur(10px);
+            animation: slideIn 1s ease-out; position: relative; z-index: 10;
+        }
+        @keyframes slideIn { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .music-control {
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(255,255,255,0.9); border: none; border-radius: 50px;
+            padding: 10px 15px; font-size: 1.1rem; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 100; transition: all 0.3s;
+        }
+        .music-control:hover { transform: scale(1.05); background: #ff6b6b; color: white; }
+        .music-control.playing { background: #4ecdc4; color: white; }
+        h1 { font-size: 2.8rem; background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; animation: rainbow 3s infinite; }
+        @keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+        .name { font-size: 2.2rem; color: #333; font-weight: 700; margin-bottom: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .photo-gallery { margin: 2rem 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .photo { width: 120px; height: 120px; border-radius: 20px; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: all 0.3s; cursor: pointer; border: 4px solid transparent; }
+        .photo:hover { transform: scale(1.05) rotate(5deg); border-color: #ff6b6b; }
+        .heart { font-size: 4rem; animation: heartbeat 1.5s infinite; margin: 1rem 0; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        p { font-size: 1.2rem; color: #666; line-height: 1.6; margin-bottom: 2rem; }
+        .cake { font-size: 5rem; margin: 1rem 0; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,20%,50%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-20px); } 60% { transform: translateY(-10px); } }
+        .btn { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); color: white; border: none; padding: 1rem 2rem; font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: all 0.3s; font-weight: 600; box-shadow: 0 10px 20px rgba(255,107,107,0.3); margin: 0.5rem; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,107,107,0.4); }
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; justify-content: center; align-items: center; }
+        .modal img { max-width: 90%; max-height: 90%; border-radius: 20px; }
+        .close { position: absolute; top: 20px; right: 20px; background: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <!-- 🎵 MUSIK DARI FILE LOKAL -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵 Play Musik</button>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="musik.mp3" type="audio/mpeg"> <!-- GANTI NAMA FILE MUSIK KAMU -->
+        <source src="romantic.wav" type="audio/wav">
+    </audio>
+    
+    <div id="particles"></div>
+    
+    <div class="container">
+        <div class="cake">🎂✨</div>
+        <h1>Happy Your Birthday!</h1>
+        <div class="name">Sayang 💕</div> <!-- GANTI NAMA -->
+        
+        <!-- 📸 FOTO DARI FILE LOKAL - RENAM FILE SESUAI INI -->
+        <div class="photo-gallery">
+            <img src="foto-1.jpeg" alt="Foto 1" class="photo" onclick="enlargePhoto(this.src)">
+            <img src="foto-2.jpeg" alt="Foto 2" class="photo" onclick="enlargePhoto(this.src)">
+            <img src="foto-3.jpeg" alt="Foto 3" class="photo" onclick="enlargePhoto(this.src)">
+            <img src="foto-4.jpeg" alt="Foto Kita" class="photo" onclick="enlargePhoto(this.src)">
+        </div>
+        
+        <div class="heart">💖💖💖</div>
+        <p>
+             <strong>To My Sweet</strong>! 🎉<br>
+           Selamat ulang tahun Sayangku. Semoga tahun ini membawa lebih banyak kebahagiaan, kesehatan, dan semoga setiap langkah yang kamu ambil selalu membawa kamu lebih dekat dengan semua impianmu!
+            <em></em><br><br>
+             <strong>I Love You!🥰</strong>
+        </p>
+        
+        <div>
+            <button class="btn" onclick="shareLove()">💕 Kirim Cinta 💕</button>
+            <br><button class="btn" onclick="blowCandles()">💨 Tiup Lilin 🎂</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.textContent = '⏸️ Pause Musik';
+                musicBtn.classList.add('playing');
+            } else {
+                music.pause();
+                musicBtn.textContent = '🎵 Play Musik';
+                musicBtn.classList.remove('playing');
+            }
+        }
+        
+        // Confetti
+        window.onload = () => {
+            confetti({particleCount: 100, spread: 70, origin: { y: 0.6 }});
+            setInterval(() => {
+                if (Math.random() > 0.7) confetti({particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }});
+            }, 2000);
+        };
+        
+        function shareLove() {
+            confetti({particleCount: 200, spread: 120, origin: { y: 0.7 }});
+            setTimeout(() => alert('💕 CINTA INI UNTUKMU SAYANG! 😘'), 500);
+        }
+        
+        function blowCandles() {
+            confetti({particleCount: 300, spread: 100, origin: { y: 0.4 }});
+            document.querySelector('.cake').innerHTML = '🎂✨';
+            setTimeout(() => alert('Yey lilin padam! 🎉🥰'), 800);
+        }
+        
+        function enlargePhoto(src) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <img src="${src}">
+                <button class="close" onclick="this.parentElement.remove()">✕</button>
+            `;
+            document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>
